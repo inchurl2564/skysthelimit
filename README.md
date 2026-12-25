@@ -44,6 +44,6 @@ Free to read, paid for by sponsors: one per obituary, one per morning email, one
 - `js/vitals.js`: made by `python3 tools/build_vitals.py`. Run it once a month.
 - `img/`: made by `tools/portraits.py`, which models each subject in 3D and engraves it.
 - `audio/`, `js/lengths.js`: made by `tools/build_audio.py` with the open Kokoro voices.
-- `fonts/`: Newsreader for everything, Libre Caslon Display for the nameplate, under the Open Font License.
+- `fonts/`: Newsreader, under the Open Font License.
 
 The earlier prototype, Bit Part, is on the `bit-part` branch.
