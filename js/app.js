@@ -30,7 +30,7 @@ const playIcon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5l13
 const pic = (img, alt = '') => `<img class="por" src="img/${img}.webp" alt="${esc(alt)}" width="1140" height="1140" loading="lazy">`;
 const listen = o => `<button class="btn" data-play="${o.id}">${playIcon}<span>Listen, ${mins(LENGTHS[o.id] || 90)}</span></button>`;
 const ad = i => { const a = ADS[i % ADS.length]; return `<aside class="ad" aria-label="Advertisement"><small>Advertisement</small><p class="line">${a.line}</p><p class="who">${a.who}</p><p class="sm">${a.small}</p></aside>`; };
-const tile = o => `<a class="tile" href="#${o.id}" style="--c:${o.color}"><span class="plate">${pic(o.img)}</span><div><small>${o.kind}, ${o.age.toLowerCase()}</small><h3>${o.hed}</h3></div></a>`;
+const tile = o => `<a class="tile" href="#${o.id}"><span class="plate">${pic(o.img)}</span><div><small>${o.kind}, ${o.age.toLowerCase()}</small><h3>${o.hed}</h3></div></a>`;
 const yours = `<a class="tile yours" href="#notice"><h3>Something you loved is over. Tell us about it.</h3><span class="btn solid">Write a death notice</span></a>`;
 const memo = t => `<p class="memo">${t}</p>`;
 const PROD = ['No response.', 'Still no response.', 'The deceased is definitely deceased. Thank you for checking.', 'Please do not prod the deceased.', 'A form is available for prodding the deceased. You have not filled it in.', 'The form has been withdrawn, owing to demand.', 'The deceased has been moved to a quieter part of the page.'];
@@ -77,7 +77,7 @@ function foot() {
 function home() {
   const [a, ...rest] = OBITS, k = Math.floor(Date.now() / 864e5) % CORRECTIONS.length;
   main.innerHTML = `
-  <article class="lead" style="--c:${a.color}"><a href="#${a.id}" class="art" tabindex="-1" aria-hidden="true">${pic(a.img).replace('lazy', 'eager')}</a>
+  <article class="lead"><a href="#${a.id}" class="art" tabindex="-1" aria-hidden="true">${pic(a.img).replace('lazy', 'eager')}</a>
     <div><h1><a href="#${a.id}">${a.hed}</a></h1><p class="dek">${a.dek}</p><p class="acts"><a class="btn solid" href="#${a.id}">Read the obituary</a>${listen(a)}</p></div></article>
   <section class="dead"><h2>Also departed</h2><div class="tiles">${rest.slice(0, 7).map(tile).join('')}</div></section>
   ${memo('This notice has been placed here by the Department of Small Notices, to stop the obituaries from touching the advertisement.')}
@@ -86,8 +86,8 @@ function home() {
   ${memo('The Department of Small Notices apologizes for its previous notice, which was larger than permitted. This one has been measured by a man named Colin.')}
   <section class="dead"><div class="tiles">${rest.slice(7).map(tile).join('')}${yours}</div></section>
   <section class="life"><h2>On life support</h2><p class="dek">These could go at any time. The family has asked for your opinion.</p>${wardRows(4)}<p class="acts"><a class="btn" href="#life-support">Visit the ward</a></p></section>
-  <section class="back"><h2>We were wrong. They got better.</h2><p class="dek">The Obitual retracts the following obituaries in full.</p><div class="ret">${BACK.map(b => `<article>${b.img ? `<div class="disc" style="--c:${b.color}">${pic(b.img)}</div>` : ''}<div class="tx2"><h3>${b.name}</h3><p class="gone">${b.gone}</p><p>${b.back}</p><p class="nb">${b.note}</p><a class="src" href="${b.src}">Source</a></div></article>`).join('')}</div></section>
-  ${S.notices.length ? `<section class="dead"><h2>Your notices</h2><ul class="mine">${S.notices.map((n, i) => `<li style="--c:${n.color}"><b>${esc(n.name)}</b> ${esc(n.cause ? 'Cause: ' + n.cause : '')}<button class="tx" data-un="${i}">Withdraw</button></li>`).join('')}</ul></section>` : ''}
+  <section class="back"><h2>We were wrong. They got better.</h2><p class="dek">The Obitual retracts the following obituaries in full.</p><div class="ret">${BACK.map(b => `<article>${b.img ? `<div class="disc">${pic(b.img)}</div>` : ''}<div class="tx2"><h3>${b.name}</h3><p class="gone">${b.gone}</p><p>${b.back}</p><p class="nb">${b.note}</p><a class="src" href="${b.src}">Source</a></div></article>`).join('')}</div></section>
+  ${S.notices.length ? `<section class="dead"><h2>Your notices</h2><ul class="mine">${S.notices.map((n, i) => `<li><b>${esc(n.name)}</b> ${esc(n.cause ? 'Cause: ' + n.cause : '')}<button class="tx" data-un="${i}">Withdraw</button></li>`).join('')}</ul></section>` : ''}
   ${memo('The Department of Small Notices has been closed. It is survived by this notice, and by Colin.')}
   <section class="sub"><div><h2>One death a day, before breakfast</h2><p class="dek">The morning email. One obituary, one correction, no flowers.</p></div>${S.mail ? `<p class="dek">You are on the list, ${esc(S.mail)}. <button class="tx" id="unsub">Take me off</button></p>` : `<form id="sub"><label for="em">Your email</label><div><input id="em" name="em" type="email" required autocomplete="email" placeholder="you@example.com"><button class="btn solid">Send it to me</button></div><p class="sm">Prototype: nothing is sent, and your address stays in this browser.</p></form>`}</section>`;
   let i = k; $('#another').onclick = () => { i = (i + 1) % CORRECTIONS.length; $('#onefix').innerHTML = fixOne(i); };
@@ -100,7 +100,7 @@ const fixOne = i => { const c = CORRECTIONS[i]; return `<p class="kick">We regre
 
 function obit(o) {
   const i = OBITS.indexOf(o), next = OBITS[(i + 1) % OBITS.length], prev = OBITS[(i + OBITS.length - 1) % OBITS.length];
-  main.innerHTML = `<article class="obit" style="--c:${o.color}">
+  main.innerHTML = `<article class="obit">
     <header><div class="art"><button class="prod" id="prod" aria-label="Prod the deceased">${pic(o.img, 'Engraved portrait of ' + o.name).replace('lazy', 'eager')}</button><p id="prodn" role="status">Do not prod the deceased.</p></div><div><h1>${o.hed}</h1><p class="dek">${o.dek}</p><p class="acts">${listen(o)}<button class="btn" id="clip">Save the clipping</button></p></div></header>
     <dl class="facts"><div><dt>Born</dt><dd>${o.born}</dd></div><div><dt>Died</dt><dd>${o.died}</dd></div><div><dt>Age</dt><dd>${o.age}</dd></div><div><dt>Cause</dt><dd>${o.cause}</dd></div></dl>
     <div class="read"><div class="text">${o.body.map(p => `<p>${p}</p>`).join('')}<a class="src" href="${o.src}">Source</a></div>
@@ -118,7 +118,7 @@ function obit(o) {
   $('#gb').onsubmit = e => { e.preventDefault(); const t = $('#gm').value.trim(); if (!t) return; (S.book[o.id] ||= []).unshift({ t, n: $('#gn').value.trim() }); save(); $('#gm').value = ''; list(); };
   let pr = 0; $('#prod').onclick = () => { const i = Math.min(pr++, 7), b = $('#prod'); if (i === 7) { pr = 0; b.className = 'prod'; $('#prodn').textContent = 'The deceased is back, and would like it known that it was not worried.'; return; }
     $('#prodn').textContent = PROD[i]; b.className = 'prod'; void b.offsetWidth; b.className = 'prod ' + (i === 6 ? 'gone-off' : i % 2 ? 'jolt2' : 'jolt'); };
-  $('#clip').onclick = async () => { const c = document.createElement('canvas'); await clipping(c, { name: o.name, img: o.img, color: o.color, hed: o.hed, lines: [['Born', o.born], ['Died', o.died], ['Cause', o.cause], ['Survived by', o.kin]] }); hand(c, `the-obitual-${o.id}.png`); };
+  $('#clip').onclick = async () => { const c = document.createElement('canvas'); await clipping(c, { name: o.name, img: o.img, hed: o.hed, lines: [['Born', o.born], ['Died', o.died], ['Cause', o.cause], ['Survived by', o.kin]] }); hand(c, `the-obitual-${o.id}.png`); };
 }
 
 function corrections() {
@@ -145,26 +145,25 @@ function hall() {
   const list = [...OBITS].sort((a, b) => a.from - b.from), A = 1985, B = 2027, x = y => (y - A) / (B - A) * 100;
   main.innerHTML = `<section class="hall"><h1>The Obituarium</h1><p class="dek">Everyone we have buried, laid out by the years they had. The penny had a head start, and runs off the edge of the page. The ice buckets had one summer.</p>
     <div class="plot"><div class="years" aria-hidden="true">${[1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025].map(y => `<span style="left:${x(y)}%">${y}</span>`).join('')}</div>
-    <ol>${list.map(o => { const r = x(o.to), flip = x(o.from) > 52, inn = !flip && r > 72; return `<li><a href="#${o.id}" aria-label="${o.name}, ${o.since || Math.floor(o.from)} to ${Math.floor(o.to)}"><span class="bar" style="left:${x(o.from)}%;width:${Math.max(.7, r - x(o.from))}%;background:${o.color}"></span><span class="lb${flip ? ' fl' : inn ? ' in' : ''}" style="${inn ? `left:${x(o.from)}%` : flip ? `right:${100 - x(o.from)}%` : `left:${r}%`}">${o.name} <small>${Math.floor(o.from) === Math.floor(o.to) ? Math.floor(o.from) : (o.since || Math.floor(o.from)) + ' to ' + Math.floor(o.to)}</small></span></a></li>`; }).join('')}</ol></div>
+    <ol>${list.map(o => { const r = x(o.to), flip = x(o.from) > 52, inn = !flip && r > 72; return `<li><a href="#${o.id}" aria-label="${o.name}, ${o.since || Math.floor(o.from)} to ${Math.floor(o.to)}"><span class="bar" style="left:${x(o.from)}%;width:${Math.max(.7, r - x(o.from))}%;"></span><span class="lb${flip ? ' fl' : inn ? ' in' : ''}" style="${inn ? `left:${x(o.from)}%` : flip ? `right:${100 - x(o.from)}%` : `left:${r}%`}">${o.name} <small>${Math.floor(o.from) === Math.floor(o.to) ? Math.floor(o.from) : (o.since || Math.floor(o.from)) + ' to ' + Math.floor(o.to)}</small></span></a></li>`; }).join('')}</ol></div>
     <p class="sm">Companies and products are shown with their official dates. Crazes are pronounced by the Death Desk, from readership where there is a record and by estimate where there is not.</p></section>
   <section class="dead"><h2>Pay a visit</h2><div class="tiles">${list.map(tile).join('')}${yours}</div></section>`;
 }
 
 /* ---- write your own ---- */
-let N = { name: 'My gym membership', born: 'January 2', died: 'January 19', cause: 'A slight drizzle', kin: 'one water bottle and a direct debit', flowers: 'Please take the stairs.', did: 'made me feel like a different person for seventeen days', img: 'urn', color: '#dfb950' };
+let N = { name: 'My gym membership', born: 'January 2', died: 'January 19', cause: 'A slight drizzle', kin: 'one water bottle and a direct debit', flowers: 'Please take the stairs.', did: 'made me feel like a different person for seventeen days', img: 'urn' };
 const caps = t => t.split(' ').map((w, i, a) => i && i < a.length - 1 && /^(a|an|the|and|but|or|for|of|in|on|at|to|by|as|with|from)$/i.test(w) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 const headline = n => `${caps(n.name || 'The Deceased')}, ${n.did ? 'Which ' + caps(n.did) + ', ' : ''}Dies`;
 function notice() {
   const f = (id, l, ph, max = 70) => `<label for="n-${id}">${l}<input id="n-${id}" data-f="${id}" value="${esc(N[id])}" maxlength="${max}" placeholder="${ph}"></label>`;
   main.innerHTML = `<section class="write"><div><h1>Write a death notice</h1><p class="dek">For the haircut, the app, the group chat, the phase. Things only, please. We do not bury people.</p>
     <form id="nf">${f('name', 'Who has died?', 'My gym membership', 40)}${f('did', 'It will be remembered as something which...', 'made me feel like a different person')}<div class="two">${f('born', 'Born', '2019', 30)}${f('died', 'Died', 'Last Tuesday', 30)}</div>${f('cause', 'Cause of death', 'A slight drizzle')}${f('kin', 'Survived by', 'one water bottle')}
-      <fieldset><legend>Portrait</legend><div class="pick">${['urn', ...OBITS.map(o => o.img), 'record'].map(i => `<label for="p-${i}"><input type="radio" name="img" id="p-${i}" value="${i}"${N.img === i ? ' checked' : ''}><img src="img/${i}.webp" alt="${i}"></label>`).join('')}</div></fieldset>
-      <fieldset><legend>Color</legend><div class="pick sw">${['#dfb950', '#dd6a4b', '#c97391', '#e3b0bd', '#a9a1d6', '#8fb6d3', '#86b59b', '#c3cace'].map((c, i) => `<label for="c-${i}" style="background:${c}"><input type="radio" name="color" id="c-${i}" value="${c}" aria-label="Color ${i + 1}"${N.color === c ? ' checked' : ''}></label>`).join('')}</div></fieldset></form></div>
+      <fieldset><legend>Portrait</legend><div class="pick">${['urn', ...OBITS.map(o => o.img), 'record'].map(i => `<label for="p-${i}"><input type="radio" name="img" id="p-${i}" value="${i}"${N.img === i ? ' checked' : ''}><img src="img/${i}.webp" alt="${i}"></label>`).join('')}</div></fieldset></form></div>
     <div class="prev"><canvas id="cv" role="img"></canvas><p class="acts"><button class="btn solid" id="ns">Save the clipping</button><button class="btn" id="np">Print it in the paper</button></p><p class="sm">Printed notices appear on your own front page.</p></div></section>`;
   let t; const draw = () => { clipping($('#cv'), { ...N, hed: headline(N), lines: [['Born', N.born], ['Died', N.died], ['Cause', N.cause], ['Survived by', N.kin]].filter(x => x[1]) }); $('#cv').setAttribute('aria-label', headline(N)); }; draw();
-  $('#nf').oninput = e => { const x = e.target; if (x.dataset.f) N[x.dataset.f] = x.value.trim(); else N[x.name] = x.value; clearTimeout(t); t = setTimeout(draw, 120); }; $('#nf').onsubmit = e => e.preventDefault();
+  $('#nf').oninput = e => { const x = e.target; if (x.dataset.f) N[x.dataset.f] = x.value.trim(); else N.img = x.value; clearTimeout(t); t = setTimeout(draw, 120); }; $('#nf').onsubmit = e => e.preventDefault();
   $('#ns').onclick = () => { draw(); setTimeout(() => hand($('#cv'), 'the-obitual-notice.png'), 200); };
-  $('#np').onclick = () => { if (!N.name) return $('#n-name').focus(); S.notices.unshift({ name: N.name, cause: N.cause, color: N.color }); S.notices.length = Math.min(S.notices.length, 12); save(); location.hash = 'home'; toast('It has been printed. We are sorry for your loss.'); };
+  $('#np').onclick = () => { if (!N.name) return $('#n-name').focus(); S.notices.unshift({ name: N.name, cause: N.cause }); S.notices.length = Math.min(S.notices.length, 12); save(); location.hash = 'home'; toast('It has been printed. We are sorry for your loss.'); };
   leave = () => clearTimeout(t);
 }
 const cache = {}, image = n => cache[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `img/${n}.webp`; });
@@ -175,7 +174,7 @@ async function clipping(c, d) {
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.fillRect(14, 14, W - 28, H - 28); g.strokeStyle = g.fillStyle = '#000'; g.lineWidth = 1.5; g.strokeRect(24, 24, W - 48, H - 48); g.textAlign = 'center'; g.font = '400 78px "Libre Caslon Display"'; g.fillText('The Obitual', W / 2, 112); g.fillRect(65, 144, W - 130, 1.5);
   let s = 88, L; do { s -= 4; g.font = `400 ${s}px "Libre Caslon Display"`; L = wrap(g, d.hed, W - 130); } while (L.length > 3 && s > 44); L = L.slice(0, 5);
   const lh = s * 1.06, facts = d.lines.map(([k, v]) => { g.font = '400 31px Newsreader'; return [k, wrap(g, v, W - 330).slice(0, 2)]; }), fh = facts.reduce((a, f) => a + f[1].length * 38 + 12, 0), base = H - 66 - fh, hy = base - 34 - L.length * lh;
-  g.fillStyle = d.color; g.fillRect(65, 172, W - 130, hy - 172 - 24); const q = Math.min(W - 130, hy - 172), box = hy - 196; g.save(); g.beginPath(); g.rect(65, 172, W - 130, box); g.clip(); const z = Math.min(q * 1.06, box * 1.18); g.drawImage(im, W / 2 - z / 2, 172 + box / 2 - z / 2, z, z); g.restore();
+  g.fillStyle = '#eee'; g.fillRect(65, 172, W - 130, hy - 172 - 24); const q = Math.min(W - 130, hy - 172), box = hy - 196; g.save(); g.beginPath(); g.rect(65, 172, W - 130, box); g.clip(); const z = Math.min(q * 1.06, box * 1.18); g.drawImage(im, W / 2 - z / 2, 172 + box / 2 - z / 2, z, z); g.restore();
   g.fillStyle = '#000'; g.textAlign = 'left'; g.font = `400 ${s}px "Libre Caslon Display"`; L.forEach((l, i) => g.fillText(l, 65, hy + s * .82 + i * lh)); g.fillRect(65, base - 16, W - 130, 1.5);
   let y = base + 24; for (const [k, v] of facts) { g.font = 'italic 400 31px Newsreader'; g.fillText(k, 65, y); g.font = '400 31px Newsreader'; v.forEach((l, i) => g.fillText(l, 262, y + i * 38)); y += v.length * 38 + 12; }
 }
@@ -183,14 +182,14 @@ async function letter(c) {
   await fonts(); const W = 1080, g = c.getContext('2d'); c.width = W; c.height = 10; g.font = '400 34px Newsreader'; const all = S.sorry.map(i => CORRECTIONS[i]), rows = all.map(x => wrap(g, x[0], W - 220)), H = Math.max(1350, 720 + rows.reduce((a, r) => a + r.length * 46 + 14, 0)); c.height = H;
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; g.fillRect(14, 14, W - 28, H - 28); g.strokeStyle = g.fillStyle = '#000'; g.lineWidth = 1.5; g.strokeRect(24, 24, W - 48, H - 48); g.font = '400 78px "Libre Caslon Display"'; g.textAlign = 'center'; g.fillText('The Obitual', W / 2, 112); g.fillRect(65, 144, W - 130, 1.5); g.textAlign = 'left'; g.font = '400 100px "Libre Caslon Display"'; g.fillText('I regret the ' + (all.length === 1 ? 'error' : 'errors'), 80, 290); g.font = '400 34px Newsreader'; let y = 365;
   for (const l of wrap(g, 'At one time or another, at dinner, with great confidence, I have told people that:', W - 160)) { g.fillText(l, 80, y); y += 46; } y += 24;
-  rows.forEach(r => { r.forEach(l => { g.fillStyle = '#000'; g.fillText(l, 110, y); g.fillStyle = '#b3122b'; g.fillRect(106, y - 12, g.measureText(l).width + 8, 2.5); y += 46; }); y += 14; }); g.fillStyle = '#000'; y += 16;
+  rows.forEach(r => { r.forEach(l => { g.fillStyle = '#6b6b6b'; g.fillText(l, 110, y); g.fillStyle = '#000'; g.fillRect(106, y - 12, g.measureText(l).width + 8, 2.5); y += 46; }); y += 14; }); g.fillStyle = '#000'; y += 16;
   for (const l of wrap(g, 'None of this is so. I apologize to those I told, and to those who told me I was wrong and were asked to leave.', W - 160)) { g.fillText(l, 80, y); y += 46; } y += 80; g.fillRect(80, y, 460, 2); g.font = 'italic 400 31px Newsreader'; g.fillText('Signed', 80, y + 38);
 }
 
 /* ---- for sponsors ---- */
 function advertise() {
   main.innerHTML = `<section class="hall"><h1>Be there at the end</h1><p class="dek">The Obitual is free to read. It is paid for by people with something to sell to anyone who has ever owned a fidget spinner.</p></section>
-  <section class="offers">${[['Sponsor a death', '#dd6a4b', 'spinner', 'One obituary, one sponsor. Your name on the page, at the end of the reading in Obit Player and on every clipping that is shared.'], ['The morning email', '#8fb6d3', 'phone', 'One advertiser a day in front of people who have only just woken up and are already thinking about 2014.'], ['In Memoriam', '#dfb950', 'urn', 'The year-end edition, with everything we lost, in print and in a live reading. One presenting sponsor. Black tie.'], ['Nostalgia, by numbers', '#86b59b', 'vine', 'What people mourn, defend and want back, from votes, guest books and notices. In totals only, never by name.']].map(([h, c, i, t]) => `<article style="--c:${c}"><span class="plate">${pic(i)}</span><h2>${h}</h2><p>${t}</p></article>`).join('')}</section>
+  <section class="offers">${[['Sponsor a death', 'spinner', 'One obituary, one sponsor. Your name on the page, at the end of the reading in Obit Player and on every clipping that is shared.'], ['The morning email', 'phone', 'One advertiser a day in front of people who have only just woken up and are already thinking about 2014.'], ['In Memoriam', 'urn', 'The year-end edition, with everything we lost, in print and in a live reading. One presenting sponsor. Black tie.'], ['Nostalgia, by numbers', 'vine', 'What people mourn, defend and want back, from votes, guest books and notices. In totals only, never by name.']].map(([h, i, t]) => `<article><span class="plate">${pic(i)}</span><h2>${h}</h2><p>${t}</p></article>`).join('')}</section>
   <section class="fix one"><p class="kick">House rules</p><p class="right">Advertising is always marked. No sponsor can buy an obituary, delay one, or bring anybody back.</p></section>`;
 }
 
@@ -199,7 +198,7 @@ const au = new Audio(); au.preload = 'none'; let cur = null;
 function play(id) {
   if (cur === id) return au.paused ? au.play().catch(() => {}) : au.pause();
   cur = id; const o = by[id]; au.src = `audio/${id}.mp3`; au.play().catch(e => { if (e.name !== 'AbortError') toast('The reading could not start. Try again.'); });
-  const p = $('#player'); p.hidden = false; document.body.classList.add('playing'); p.style.setProperty('--c', o.color);
+  const p = $('#player'); p.hidden = false; document.body.classList.add('playing');
   p.innerHTML = `<div class="art">${pic(o.img)}</div><button id="pp" class="pp" aria-label="Pause">${pauseIcon}</button><div class="now"><p><b>Obit Player</b> <a href="#${id}">${o.name}</a></p><input type="range" id="pk" min="0" max="1000" value="0" aria-label="Place in the reading"></div><span id="pt"></span><button class="tx" id="pn">Next</button><button class="tx" id="px">Close</button>`;
   $('#pp').onclick = () => play(cur); $('#pn').onclick = skip; $('#px').onclick = () => { au.pause(); cur = null; p.hidden = true; document.body.classList.remove('playing'); mark(); }; $('#pk').oninput = e => { if (au.duration) au.currentTime = e.target.value / 1000 * au.duration; }; mark();
 }
