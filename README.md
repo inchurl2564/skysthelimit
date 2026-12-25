@@ -1,70 +1,49 @@
-# Bit Part
+# The Obitual
 
-**There are only small parts.**
+News of the recently over. A newspaper that prints straight-faced obituaries for fads, memes, apps, gadgets and slang, and corrections for the things everybody gets wrong.
 
-A new radio play every night at nine, performed by strangers. Each of them was sent one line that morning:
-no title, no plot, no idea who they are. Nobody in the cast knows what the play is until it goes out, with
-all of them in it.
-
-This is a clickable prototype you can really use: record a line, join, and hear a finished play with your voice in it.
+It buries things, never people. The facts are true even when the tone is ridiculous.
 
 ## Run it
 
-Open `index.html` in a browser, or put the folder on any static host. There is nothing to install or build.
-Browsers are happiest about microphones on `https://` or `localhost`.
+Open `index.html`, or serve the folder from any static host. There is no build step and there are no dependencies. Saving clippings needs a web address (`python3 -m http.server`), not a file opened from a folder.
 
-**The two-minute tour:** Take today's line → record it (or send a stand-in) → put your name on the bill →
-Skip to nine o'clock → Curtain up. The **My line** button jumps to just before you speak. Afterwards, **Wake up tomorrow**
-moves to the next day and the next play.
+## What is in it
 
-**With people in the room:** open **Table read**, add names, and pass one phone around. Everyone records in secret,
-then you all listen.
-
-## The three plays
-
-| | Kind | Strangers | Story |
-| --- | --- | --- | --- |
-| *Any Other Business* | Comedy | 25 | A council has had one item left on its agenda for eleven years |
-| *Lost Property* | Ghost story, of sorts | 14 | People ring a railway office all night to ask after what they have lost |
-| *Two Bits* | Thriller | 17 | Something is knocking its way down an apartment building toward the man on the front desk |
-
-The rule of the form: one resident actor holds the play together, and nobody else gets a second line.
-Lines are written to mean one thing alone and another in place.
-
-## How it makes money
-
-| Seat | Price | Gets |
-| --- | --- | --- |
-| House | Free, with a sponsor | Every show, one free line, and a call when a performer drops out |
-| Company | $6 a month | A line every day, the tapes, the whole archive, no sponsor |
-| Troupe | $18 a month | Company for up to eight, cast together, plus table reads |
-
-- People record **before** they sign up. By the time the form asks for a name, they have something at stake.
-- One script serves everybody. Ten thousand members means 400 stagings of the same 25-part play, not 400 scripts.
-- Every performer has a reason to bring listeners: they are in it.
-- The prices are a starting guess, not tested.
+- **Obituaries.** 18 of them, newest first, from Ask Jeeves (May 2026) to planking. Each has a portrait, a facts box, a chart of real Wikipedia readership, a guest book, and a deceased who should not be prodded.
+- **Obit Player.** Every obituary read aloud.
+- **We regret the errors.** 22 corrections with sources. Mark the ones you have repeated and save a formal apology.
+- **On life support.** Things that might go next, with a pulse and a vote.
+- **The Obituarium.** Everyone laid out by the years they had.
+- **Write a death notice.** Make your own and save it as a picture to share.
 
 ## What is real and what is staged
 
-Real: recording, trimming and levelling, the live mix (telephone, room and dry channels), cue lights,
-retiming the play around your delivery, the sponsor for free seats, the bill (PNG), the tape (WAV), the calendar
-file, table reads, and saved history.
+| Real | Staged |
+| --- | --- |
+| Dates, figures and quotations in obituaries and corrections, each linked to a main source | The advertisers, who are invented and always labeled |
+| Readership charts, from Wikimedia's public pageview records | The narrators, who are synthetic voices |
+| Saving clippings and apologies | Votes, guest books, notices and the email sign-up, which stay in your own browser |
 
-Staged: the rest of the cast are synthetic voices with made-up names and towns, and the sponsor is made up. There is no server,
-so no email is sent, no payment is taken, nothing leaves the browser, and shows are not shared between people. Every seat is unlocked.
+Companies and products die on their official dates. Crazes are pronounced when readership of their Wikipedia article falls below a tenth of its peak month and stays there. The ones that peaked before that record begins (July 2015) are the paper's best estimate.
 
-To launch it for real, it needs: accounts and payments, storage for takes, a check that each take matches its line
-(speech to text, then a person for anything doubtful), the 8 pm hand-off of empty parts, a synchronised 9 pm stream,
-consent and deletion for voices, and a trademark check on the name.
+## How it earns
+
+Free to read, paid for by sponsors: one per obituary, one per morning email, one for the year-end *In Memoriam* edition. Later, a book, a live reading, and trend reports drawn from votes and notices in totals only.
+
+## Before a real launch
+
+- Check the name for trademarks. This has not been done.
+- A small server for shared votes, guest books and the email list, with moderation. The first rule for moderators: no people.
+- An editor to check facts on every new piece, and permission-free pictures only, as now.
 
 ## Files
 
-- `js/plays.js`: every word of every play, with directions, timing and sounds. Start here to write a new one
-- `js/engine.js`: recording, the mixer, the timeline and the tape
-- `js/app.js`: the pages
-- `css/style.css`: the look
-- `audio/`: voices and sounds, built by the script below
-- `tools/build_audio.py`: voices the scripts and synthesises every sound, geese included. Instructions are at the top
-- `fonts/`: Courier Prime and Schibsted Grotesk, under the SIL Open Font License
+- `js/content.js`: every word that is printed. Add an obituary here.
+- `js/app.js`, `css/style.css`: the paper itself.
+- `js/vitals.js`: made by `python3 tools/build_vitals.py`. Run it once a month.
+- `img/`: made by `tools/portraits.py`, which models each subject in 3D and engraves it.
+- `audio/`, `js/lengths.js`: made by `tools/build_audio.py` with the open Kokoro voices.
+- `fonts/`: Libre Caslon Display and Newsreader, under the Open Font License.
 
-Stand-in voices were made with [Kokoro](https://github.com/thewh1teagle/kokoro-onnx).
+The earlier prototype, Bit Part, is on the `bit-part` branch.

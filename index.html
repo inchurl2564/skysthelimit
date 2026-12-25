@@ -2,26 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Bit Part</title>
-<meta name="claude:search" content="Bit Part is a prototype of a nightly radio play performed by strangers who were each sent one line that morning. A person records a line, joins the bill, and hears the finished play with their own voice in it. It looks like a redacted script on coloured paper with one highlighted line. Similar to audio drama, a podcast, or a daily game.">
-<meta name="description" content="A new radio play every night at nine, performed by strangers who were each sent one line that morning.">
+<title>The Obitual</title>
+<meta name="claude:search" content="The Obitual is a newspaper prototype that prints straight-faced obituaries for dead fads, memes, apps, gadgets and slang, and corrections for things everyone gets wrong. People read or listen to obituaries, vote on what is dying, sign guest books and write their own death notice. White pages, black mourning border, engraved portraits on colored plates.">
+<meta name="description" content="Obituaries for fads, memes, apps and slang. Corrections for everything else. The facts are real.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffb3c7">
-<meta property="og:title" content="Bit Part">
-<meta property="og:description" content="There are only small parts. A new radio play every night at nine, performed by strangers who were each sent one line that morning.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffb3c7'/%3E%3Cpath d='M4 5h24v5H4zM4 22h16v5H4z' fill='%231c0a12'/%3E%3Cpath d='M4 13h24v6H4z' fill='%23e9ff32'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="The Obitual"><meta property="og:description" content="News of the recently over. Obituaries for fads, memes, apps and slang, and corrections for everything else.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23dd6a4b'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23000' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/libre-caslon-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header id="top"></header>
-<main id="main" tabindex="-1"></main>
-<footer id="foot"></footer>
-<div id="toast" role="status" aria-live="polite"></div>
-<noscript><p style="padding:2rem">Bit Part needs JavaScript to record your line and play the show.</p></noscript>
-<script src="js/plays.js"></script>
-<script src="js/engine.js"></script>
-<script src="js/app.js"></script>
+<a class="skip" href="#main">Skip to the news</a>
+<div id="page"><header id="top"></header><main id="main" tabindex="-1"></main><footer id="foot"></footer></div>
+<div id="player" hidden></div><div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2rem">The Obitual needs JavaScript. We regret the inconvenience.</p></noscript>
+<script src="js/content.js"></script><script src="js/vitals.js"></script><script src="js/lengths.js"></script><script src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,1 @@
+const LENGTHS = {"ask-jeeves": 111, "sora": 87, "labubu": 106, "the-penny": 90, "dial-up": 101, "skype": 89, "ipod": 98, "quibi": 80, "the-dab": 101, "fidget-spinner": 91, "vine": 97, "3d-television": 87, "hoverboard": 87, "on-fleek": 74, "ice-bucket": 104, "rage-comics": 78, "blockbuster": 108, "planking": 84};
